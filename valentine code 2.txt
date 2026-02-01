@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      color: #fff;
+      margin-bottom: 40px;
+      text-transform: lowercase;
+    }
+
+    .buttons {
+      position: relative;
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      z-index: 2;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      color: #333;
+      position: absolute;
+      right: -120px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #loveMessage {
+      color: white;
+      z-index: 2;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+    }
+
+    .float {
+      bottom: -50px;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+    }
+
+    .explode {
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>fouzeya will you be my valentine</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😐</button>
+  </div>
+
+  <div id="loveMessage" class="hidden">
+    <h2>YAYYYY 💕</h2>
+    <p>You just made my day 🥰</p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttons = document.getElementById("buttons");
+    const loveMessage = document.getElementById("loveMessage");
+
+    let yesScale = 1;
+    let floatInterval;
+
+    // No button runs away
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", (e) => {
+      buttons.classList.add("hidden");
+      loveMessage.classList.remove("hidden");
+
+      explodeHearts(e.clientX, e.clientY);
+      startFloatingHearts();
+    });
+
+    function explodeHearts(x, y) {
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart", "explode");
+        heart.innerText = "💖";
+
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 200 + 50;
+
+        heart.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        heart.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+      }
+    }
+
+    function startFloatingHearts() {
+      floatInterval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart", "float");
+        heart.innerText = "💗";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
